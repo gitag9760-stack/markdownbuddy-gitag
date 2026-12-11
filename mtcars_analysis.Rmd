@@ -1,0 +1,53 @@
+MTCARS_ANALYSIS.RMD
+---
+title: "Fuel Efficiency Analysis Script Documentation"
+author: "Student"
+date: "2026-12-11"
+output: html_document
+---
+
+# Purpose
+
+This R Markdown document explains the structure and execution of the `mtcars` fuel efficiency analysis script. The script calculates average miles per gallon (`mpg`) and horsepower (`hp`) grouped by engine cylinder count (`cyl`) and visualizes the relationship between horsepower and fuel efficiency.
+
+## Inputs
+
+- **Dataset:** R's built-in `mtcars` dataset (32 observations across 11 numeric variables, including `mpg`, `cyl`, and `hp`).
+- **Required Packages:**
+  - `dplyr` for data grouping and summary statistics
+  - `ggplot2` for data visualization
+
+```{r setup, message=FALSE, warning=FALSE}
+library(dplyr)
+library(ggplot2)
+data("mtcars")
+```
+
+## Outputs
+
+1. **Summary Table (`mpg_summary`):** A grouped summary table displaying mean MPG, mean horsepower, and vehicle count for 4-, 6-, and 8-cylinder engines.
+2. **Scatter Plot:** A `ggplot2` visualization illustrating how fuel efficiency (`mpg`) decreases as horsepower (`hp`) increases across cylinder groups.
+
+```{r analysis-code}
+# Summarize MPG and HP by cylinder count
+mpg_summary <- mtcars %>%
+  group_by(cyl) %>%
+  summarise(
+    mean_mpg = round(mean(mpg), 2),
+    mean_hp = round(mean(hp), 2),
+    vehicle_count = n()
+  )
+
+print(mpg_summary)
+
+# Generate scatter plot
+ggplot(mtcars, aes(x = hp, y = mpg, color = factor(cyl))) +
+  geom_point(size = 3) +
+  labs(
+    title = "Fuel Efficiency vs. Horsepower by Cylinder Count",
+    x = "Horsepower (hp)",
+    y = "Miles Per Gallon (mpg)",
+    color = "Cylinders"
+  ) +
+  theme_minimal()
+```
